@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Times New Roman", Times, Georgia, serif;
+  --font-serif: "Times New Roman", Times, Georgia, serif;
+  --font-mono: "Times New Roman", Times, Georgia, serif;
+}
+
+:root {
+  --bg: #0A0B0E;
+  --bg-card: rgba(16, 18, 26, 0.78);
+  --border: rgba(244, 243, 238, 0.11);
+  --fg: #F4F3EE;
+  --fg-muted: rgba(244, 243, 238, 0.7);
+  --fg-dim: rgba(244, 243, 238, 0.45);
+  --accent: #C6FF3D;
+  --accent-rgb: 198, 255, 61;
+  --accent-ink: #0A0B0E;
+  --secondary: #5B4BFF;
+  --secondary-rgb: 91, 75, 255;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Times New Roman", Times, Georgia, serif;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 243, 238, 0.18);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+.bg-subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 243, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 243, 238, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.card-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 25, 34, 0.82) 0%,
+    rgba(12, 14, 19, 0.92) 100%
+  );
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 243, 238, 0.06),
+    0 20px 50px -28px rgba(0, 0, 0, 0.78);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.card-surface:hover {
+  border-color: rgba(var(--accent-rgb), 0.35);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
